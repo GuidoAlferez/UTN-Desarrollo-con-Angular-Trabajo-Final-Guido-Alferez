@@ -1,0 +1,48 @@
+<div class="contenedor-chat" >
+    
+    <section class="chats"> 
+        <h1>Whatsapp</h1>
+        <header>
+            
+            <h2>Chats</h2>
+            <button (click)="nuevo()">Nuevo</button>
+        </header>
+        <ul>
+            @for(chat of chatService.chats(); track chat.id){
+                <li (click)="open(chat.id)">
+                    <div class="name-friemd">{{chat.name}}</div>
+                    <div class="last-mesagge">{{chat.lastMessage || '-'}}</div>
+                    <div class="online">online</div>
+                </li>
+            }
+        </ul>
+    </section>
+
+    
+    <section class="detalle">
+        <router-outlet />
+    </section>
+
+</div>
+
+
+<!-- <section class="chats">
+    
+    <header >
+        <h2>Chats</h2>
+        <button (click)="nuevo()">Nuevo</button>
+    </header>
+    <ul>
+        @for(chat of chatService.chats(); track chat.id){
+            <li (click)="open(chat.id)">
+
+                <div class="name-friemd">{{chat.name}}</div>
+                <div class="last-mesagge">{{chat.lastMessage || '-'}}</div>
+                <div class="online">online</div>
+            </li>
+        }
+        @empty {
+            <li>No hay chats aun</li>
+        }
+    </ul>
+</section> -->

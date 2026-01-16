@@ -1,0 +1,15 @@
+<h2 class="titulo-form">Nuevo Chat</h2>
+<form class="formulario">
+    <label class="nombre">
+        Nombre:
+        <input [(ngModel)]='name' name="name" required>
+    </label>
+    <label class="mensaje">
+        Mensaje inicial (opcional)
+        <input [(ngModel)]="initial" name="initial">
+    </label>
+    <div>
+        <button type="submit">Enviar</button>
+        <button type="button" (click)="cancel()">Cancelar</button>
+    </div>
+</form>

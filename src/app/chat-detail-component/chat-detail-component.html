@@ -1,0 +1,30 @@
+@if(chatSignal()){
+    <div class="chat-layout">
+        <header>
+            <h2 class="nombre">{{chatSignal()?.name}}</h2>
+            <span class="mensaje">{{chatSignal()?.messages?.length}} mensajes</span>
+        </header>
+
+        <div class="contenedor">
+            @for(message of chatSignal()?.messages ?? []; track message.id){
+
+                <div class="mensajes-de-chats" 
+                     [class.mensaje-mio]="message.fromMe" 
+                     [class.mensaje-otro]="!message.fromMe">
+                    
+                    <p class="el-mensaje">{{message.text}}</p>
+                    <div class="fecha">{{formatDate(message.date)}}</div>
+                </div>
+            } @empty {
+                <div class="sin-mensajes">No hay mensajes aun</div>
+            }
+        </div>
+
+        <form (ngSubmit)="send()">
+            <input [(ngModel)]="newText" name="text" placeholder="Escribe un mensaje" required/>
+            <button type="submit">Enviar</button>
+        </form>
+    </div>
+} @else {
+    <h2>Chat no encontrado</h2>
+}
